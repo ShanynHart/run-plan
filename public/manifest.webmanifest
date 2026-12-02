@@ -1,0 +1,8 @@
+{
+  "name": "Run Plan",
+  "short_name": "Run Plan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff4f8",
+  "theme_color": "#fff4f8"
+}
