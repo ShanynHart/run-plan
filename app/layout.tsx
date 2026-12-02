@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: "Training plan to Two Oceans and Comrades",
   appleWebApp: { capable: true, title: "Run Plan", statusBarStyle: "default" },
   manifest: "/manifest.webmanifest",
+  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fff4f8" };
