@@ -343,6 +343,24 @@ const CAPETOWN_WEEKS: Spec[] = [
   recoveryWeek("2027-05-24", "Recover. Then plan the spring 3:20 or Comrades 2028."),
 ];
 
+// ---------- one-off changes ----------
+// Sessions that differ from the generated plan on a specific date (e.g. what MAC actually set).
+
+const OVERRIDES: Record<string, DayDef> = {
+  "2026-12-04": {
+    title: "MAC hills: 10 × 300 m",
+    kind: "hills",
+    km: 11,
+    hard: true,
+    steps: [
+      { text: "15–20 min warm-up", pace: "easy" },
+      { text: "10 × 300 m uphill hard, easy jog down", pace: "hills" },
+      { text: "2 km cool-down", pace: "recovery" },
+    ],
+    note: "Hard up by effort, easy jog down. Sunday's long run matters more than the last rep.",
+  },
+};
+
 // ---------- generation ----------
 
 const round = (n: number) => Math.max(0, Math.round(n));
@@ -373,6 +391,11 @@ function buildWeek(spec: Spec, index: number): Week {
       defs[3] = { ...defs[3], extras: [...(defs[3].extras ?? []), strengthNote(STRENGTH_B)] };
     }
   }
+
+  defs = defs.map((d, i) => {
+    const o = OVERRIDES[addDays(spec.start, i)];
+    return o ? { ...o, extras: o.extras ?? d.extras } : d;
+  });
 
   const days: Workout[] = defs.map((d, i) => ({
     ...d,

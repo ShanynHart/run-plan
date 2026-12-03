@@ -52,10 +52,17 @@ function stepLines(s: Step): string[] | null {
     const rest = rep[6];
     const strides = /stride/i.test(rest);
     const rec = rest.match(/(\d+(?:\.\d+)?) ?(km|m|min|s) jog/);
-    const recovery = rec ? amount(parseFloat(rec[1]), rec[2]) : strides ? "60s" : "90s";
+    const jogDown = /jog (back )?down/i.test(rest) && /^(m|km)$/.test(rep[5]);
+    const recovery = rec ? amount(parseFloat(rec[1]), rec[2]) : jogDown ? work : strides ? "60s" : "90s";
     const workName = strides ? "Stride" : /uphill/i.test(rest) ? "Uphill" : /downhill/i.test(rest) ? "Downhill" : "Rep";
     const recName = /uphill/i.test(rest) ? "Jog down" : strides ? "Walk back" : "Jog";
-    return ["", `${reps}x`, `- ${workName} ${work}${strides ? "" : target(s.pace)}`, `- ${recName} ${recovery}${strides ? "" : target("recovery")}`, ""];
+    return ["", `${reps}x`, `- ${workName} ${work}${strides ? "" : target(s.pace)}`, `- ${recName} ${recovery}${strides || jogDown ? "" : target("recovery")}`, ""];
+  }
+  // Time: "15–20 min warm-up"
+  const time = s.text.match(/^(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))? ?min\b(.*)$/);
+  if (time) {
+    const name = label(time[3]);
+    return [`- ${name ? `${name} ` : ""}${amount(mid(time[1], time[2]), "min")}${target(s.pace)}`];
   }
   // Distance: "9 km easy", "2–3 km cool-down", "42.2 km"
   const dist = s.text.match(/^(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))? ?km\b(.*)$/);
