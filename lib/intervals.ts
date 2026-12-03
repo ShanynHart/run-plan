@@ -92,7 +92,7 @@ export function toIntervalsText(day: Workout): string | null {
 
 type IcuEvent = { id: number; external_id?: string | null; name?: string; description?: string; start_date_local?: string };
 
-async function icu(path: string, init: RequestInit = {}) {
+export async function icu(path: string, init: RequestInit = {}) {
   const key = process.env.INTERVALS_API_KEY;
   if (!key) throw new Error("INTERVALS_API_KEY is not set in Vercel.");
   const res = await fetch(`${BASE}${path}`, {
