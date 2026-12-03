@@ -5,6 +5,7 @@ A private training-plan app in the style of Runna: a fixed week-by-week plan fro
 - **Today:** today's workout with steps and paces, this week's progress (km and a day strip), what's tomorrow, warnings for easy runs done too fast or a low week, and race countdowns.
 - **Plan:** all 28 weeks, with planned against actual km and a tick, half-circle or cross for each day.
 - **Day pages:** the full workout, what you ran on Strava that day, the pace table, and the strength exercises.
+- **Garmin:** the next 2 weeks of workouts, with warm-ups, reps and pace targets, go to your watch through intervals.icu every morning.
 - **Settings:** your Comrades status (it switches the plan after Two Oceans to either Comrades or a 3:20 Cape Town attempt), Strava, a calendar subscription, and your pace zones.
 
 ## Set up (about 15 minutes)
@@ -43,6 +44,15 @@ npx vercel --prod
 
 ### 5. Use it
 Open the URL on your phone, enter your password, and tap **Connect Strava**. In Safari, Share → **Add to Home Screen** makes it open like an app. In Settings, tap **Add to calendar** to see your workouts in your phone's calendar.
+
+## Garmin (via intervals.icu)
+Garmin only lets approved companies send workouts directly, so the app uses intervals.icu (free, Garmin-approved) in between.
+
+1. Make a free account at https://intervals.icu and connect your Garmin, allowing it to send workouts to Garmin.
+2. In intervals.icu, set your running threshold pace (about 4:40/km). Without it, pace targets don't reach the watch.
+3. Copy your API key: intervals.icu → Settings → Developer Settings.
+4. In Vercel, add it as `INTERVALS_API_KEY` and redeploy.
+5. In the app: Settings → **Sync to Garmin now**. After that it syncs every morning at 05:00 by itself.
 
 ## Running it on your computer
 
